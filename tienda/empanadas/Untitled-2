@@ -1,0 +1,13 @@
+ 
+
+hostname = nom de la machine
+arch = affiche l'architecture de la machine, le systeme d'exploitation
+date = la date et l'heure de l'execution du code
+uname = type d'OS
+pwd = chemin deouis la racine
+du -hs | cut -f1 = la place occupe dans le disque
+tty = affiche le dossier ou est lancer le terminal
+whoami = login du pc
+id -u = UID de la machine
+groups = information sur la formation suivi au sein de l'IUT
+id -g = GID de l'utilisateur
