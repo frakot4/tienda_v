@@ -1,7 +1,5 @@
 from django.shortcuts import render
-from empanadas.models import Empanada
-from ingredients.models import Ingredient
-def empanadas(request):
+from empanadas.models import *
 	lesEmpanadas = Empanada.objects.all()
 	return render ( request, 'empanadas/empanadas.html',{'empanadas' : lesEmpanadas})
 def ingredients(request):
