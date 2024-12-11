@@ -9,3 +9,5 @@ INSTALLED_APPS = [
 	'django.contrib.staticfiles',
 	'empanadas',
 ]
+STATIC_URL = '/static/'
+

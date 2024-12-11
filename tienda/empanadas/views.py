@@ -6,3 +6,7 @@ def empanadas(request):
 def ingredients(request):
 	lesIngredient = Ingredient.objects.all()
 	return render ( request, 'empanadas/ingredients.html',{'ingredients' : lesIngredient })
+def empanada(request, empanada_id):
+	laEmpanada = Empanada.objects.get( idEmpanada = empanada_id)
+	return render (request, 'empanadas/empanada.html', {'empanada' : laEmpanada})
+	

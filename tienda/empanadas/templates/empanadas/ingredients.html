@@ -1,26 +1,12 @@
-<!DOCTYPE html>
-<html lang="fr">
-    <head>
-        <meta charset="UTF-8">
-        <title>Les ingredients</title>
-    </head>
-    <body>
-        <header>
-            <nav>
-                <div> <a href="/empanadas">les empanadas</a></div>
-                <div><a href="/ingredients">les ingredients</a></div>
-            </nav>
-        </header>
-        <main>
-            <h2>Voici nos {{ingredients|length}} ingredients</h2>
-            <ul>
-                {%for ing in ingredients%}
-                <li>{{ing.nomIngredient}}</li>
-                {%endfor%}
-            </ul>
-        </main>
-    </body>
-    <footer>
-        &#127279; Tienda Django Criollo
-    </footer>
-</html> 
+{% extends 'empanadas/base.html' %}
+
+{% block title %}les ingredients{% endblock %}
+
+{% block main %}
+<h2>Voici nos {{ ingredients|length }} ingredients</h2>
+<ul>
+    {% for ing in ingredients %}
+    <li>{{ ing }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}
