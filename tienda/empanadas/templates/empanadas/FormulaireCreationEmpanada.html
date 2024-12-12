@@ -1,0 +1,34 @@
+{%extends 'empanadas/base.html' %}
+
+{% block title %}création d'une empanada{% endblock %}
+{% block main %}
+<h2>Création d'une empanada</h2>
+<form action="create" method="post">
+    {% csrf_token %}
+    <div class="m-3">
+        <label for="id_nomEmpanada" class="form-label">Nom de l'empanadas</label>
+        <input
+            id="id_nomimpanada"    
+            name="nomEmpanada"
+            type="text"
+            maxlength="50"
+            required
+            class="form-control"
+        />
+    </div>
+    <div class="m-3">
+        <label for="prix_empanada" class="form-label">Prix de l'empanadas</label>
+        <input
+            id="prix_empanada"    
+            name="prix"
+            type="number"
+            maxlength="5"
+            required
+            class="form-control"
+        />
+    </div>
+    <button type="submit" class="btn btn-primary">
+        envoyer
+    </button>
+</form>
+{% endblock %}

@@ -23,4 +23,8 @@ urlpatterns = [
     path('empanadas/', views.empanadas),
     path('ingredients/', views.ingredients),
     path('empanada/<int:empanada_id>', views.empanada),
+    path('ingredients/add', views.FormulaireCreationIngredient), 
+    path('ingredients/create', views.creerIngredient),
+    path('empanadas/add', views.FormulaireCreationEmpanada),
+    path('empanadas/create', views.creerEmpanada)
 ]

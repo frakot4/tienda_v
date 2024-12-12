@@ -1,0 +1,23 @@
+{%extends 'empanadas/base.html' %}
+
+{% block title %}création d'un ingredient{% endblock %}
+{% block main %}
+<h2>Création d'un ingredient</h2>
+<form action="ingredients/create" method="post">
+    {% csrf_token %}
+    <div class="m-3">
+        <label for="id_nomIngredient" class="form-label"></label>
+        <input
+            id="id_nomingredient"    
+            name="nomIngredient"
+            type="text"
+            maxlength="50"
+            required
+            class="form-control"
+        />
+    </div>
+    <button type="submit" class="btn btn-primary">
+        envoyer
+    </button>
+</form>
+{% endblock %}
