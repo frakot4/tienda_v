@@ -45,8 +45,8 @@ def creerEmpanada(request):
 def ajouterIngredientDsEmpanada(request, empanada_id):
 	form = CompositionForm(request.POST)
 	if form.is_valid():
-		Ingr = form.cleaned_data['ingredient']
-		Quan = form.cleaned_data['quantite']
+		ingr = form.cleaned_data['ingredient']
+		qt = form.cleaned_data['quantite']
 		emp = Empanada.objects.get(idEmpanada=empanada_id)
 		recherche = Composition.objects.filter(empanada=empanada_id, ingredient=ingr.idIngredient)
 		if recherche.count()>0:
@@ -55,7 +55,7 @@ def ajouterIngredientDsEmpanada(request, empanada_id):
 			ligne = Composition()
 			ligne.ingredient = ingr
 			ligne.empanada = emp
-		ligne.quantite = Quan
+		ligne.quantite = qt
 		ligne.save()
 		return redirect('/empanada/%d' % empanada_id)
 	else:
