@@ -20,4 +20,32 @@
         {% endfor %}
     </tbody>
 </table>
+<h2>Ajouter un ingrédient à la recette</h2>
+<form
+    action="/empanada/{{empanada.idEmpanada}}/addIngredient"
+    method="post"
+    >
+    {% csrf_token %}
+    <div class="m-3">
+        <label for="id_ingredient" class="form-label">ingrédient</label>
+        <select id=id_ingredient name="ingredient" class="form-select" required>
+            <option selected disabled>choisissez</option>
+            {% for ingr in ingredients %}
+            <option value="{{ingr.idIngredient}}">{{ingr.nomIngredient}}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="m-3">
+        <label for="id_quantite" class="form-label">Quantité</label>
+        <input 
+            id="id_quantite"
+            name="quantite"
+            type="text"
+            maxlength="100"
+            required
+            class="form-control"
+        />
+    </div>
+    <button type="submit" class="btn btn-primary">Envoyer</button>
+</form>
 {% endblock %}

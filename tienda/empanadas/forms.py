@@ -1,5 +1,5 @@
 from django.forms import ModelForm
-from empanadas.models import Ingredient, Empanada
+from empanadas.models import *
 
 class IngredientForm(ModelForm):
     class Meta:
@@ -9,6 +9,11 @@ class EmpanadaForm(ModelForm):
     class Meta:
         model = Empanada
         fields = ['nomEmpanada','prix']
+
+class CompositionForm(ModelForm):
+    class Meta:
+        model = Composition
+        fields = ['ingredient', 'quantite']
 
 #from django import forms
 #class IngredientForm(forms.Form):
