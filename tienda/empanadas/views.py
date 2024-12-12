@@ -8,5 +8,5 @@ def ingredients(request):
 	return render ( request, 'empanadas/ingredients.html',{'ingredients' : lesIngredient })
 def empanada(request, empanada_id):
 	laEmpanada = Empanada.objects.get( idEmpanada = empanada_id)
-	return render (request, 'empanadas/empanada.html', {'empanada' : laEmpanada})
-	
+	compo = Composition.objects.filter(empanada = empanada_id)
+	return render (request, 'empanadas/empanada.html', {'empanada' : laEmpanada, 'compoInHtml' : compo})	

@@ -4,4 +4,20 @@
 
 {% block main%}
 <h2>{{empanada}}</h2>
+<table class="tableIng">
+    <thead>
+        <tr>
+            <th>Quantité</th>
+            <th>Nom</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ing in compoInHtml %}
+        <tr>
+            <td>{{ ing.ingredient  }}</td>
+            <td>{{ ing.quantite }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
 {% endblock %}
