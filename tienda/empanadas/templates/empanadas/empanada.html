@@ -7,8 +7,8 @@
 <table class="tableIng">
     <thead>
         <tr>
-            <th>Quantité</th>
             <th>Nom</th>
+            <th>Quantité</th>
         </tr>
     </thead>
     <tbody>
@@ -30,7 +30,7 @@
         <label for="id_ingredient" class="form-label">Ingrédient</label>
         <select id=id_ingredient name="ingredient" class="form-select" required>
             <option selected disabled>choisissez</option>
-            {% for ingr in ingredients %}
+            {% for ingr in Ingredient %}
             <option value="{{ingr.idIngredient}}">{{ingr.nomIngredient}}</option>
             {% endfor %}
         </select>

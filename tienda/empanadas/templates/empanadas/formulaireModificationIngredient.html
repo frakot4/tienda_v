@@ -1,0 +1,24 @@
+{% extends 'empanadas/base.html' %}
+
+{% block title %}Modification d'une empanada{% endblock %}
+{% block main %}
+<h2>Modification d'une empanada</h2>
+<form action="/ingredients/{{ingredient.idIngredient}}/updated/" method="post">
+    {% csrf_token %}
+    <div class="m-3">
+        <label for="id_ingredient" class="form-label">Nom de l'ingredient</label>
+        <input 
+            id="id_ingredient"
+            name="nomIngredient"
+            type="text"
+            value="{{ingredient.nomIngredient}}"
+            maxlength="50"
+            required
+            class="form-control"
+        />
+    </div>
+    <button type="submit" class="btn btn-primary">
+        envoyer
+    </button>
+</form>
+{% endblock %}

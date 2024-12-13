@@ -28,4 +28,8 @@ urlpatterns = [
     path('empanadas/add', views.FormulaireCreationEmpanada),
     path('empanadas/create', views.creerEmpanada),
     path('empanada/<int:empanada_id>/addIngredient', views.ajouterIngredientDsEmpanada),
+    path('empanada/<int:empanada_id>/delete/', views.supprimerEmpanada), 
+    path('empanada/<int:empanada_id>/update/', views.afficherFormulaireModificationEmpanada),
+    path('empanada/<int:empanada_id>/updated/', views.modifierEmpanada),  
+
 ]

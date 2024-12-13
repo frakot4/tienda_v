@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-#moi
 """Django's command-line utility for administrative tasks."""
 import os
 import sys

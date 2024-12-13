@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from empanadas.models import *
 from empanadas.forms import *
 
@@ -60,3 +60,21 @@ def ajouterIngredientDsEmpanada(request, empanada_id):
 		return redirect('/empanada/%d' % empanada_id)
 	else:
 		return render(request, 'empanadas/formulaireNonValide.html', {'erreurs' : form.errors},)
+
+def supprimerEmpanada(request, empanada_id):
+	laEmpanada = Empanada.objects.get(idEmpanada=empanada_id)
+	laEmpanada.delete()
+	return redirect('/empanadas/')
+
+def afficherFormulaireModificationEmpanada(request, empanada_id):
+	emp = Empanada.objects.get(idEmpanada= empanada_id)
+	return render(request, 'empanadas/formulaireModificationEmpanada.html', {'empanada' : emp})
+
+def modifierEmpanada(request, empanada_id):
+    emp = Empanada.objects.get(idEmpanada=empanada_id)
+    form = EmpanadaForm(request.POST, instance=emp)
+    if form.is_valid():
+        form.save()
+        return redirect('/empanada/%d' % empanada_id)
+    else:
+        return render(request, 'empanadas/formulaireNonValide.html', {'erreurs': form.errors})
