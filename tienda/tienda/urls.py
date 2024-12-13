@@ -31,5 +31,7 @@ urlpatterns = [
     path('empanada/<int:empanada_id>/delete/', views.supprimerEmpanada), 
     path('empanada/<int:empanada_id>/update/', views.afficherFormulaireModificationEmpanada),
     path('empanada/<int:empanada_id>/updated/', views.modifierEmpanada),  
-
+    path('ingredient/<int:ingredient_id>/delete/', views.supprimerIngredient), 
+    path('ingredient/<int:ingredient_id>/update/', views.afficherFormulaireModificationIngredient),
+    path('ingredient/<int:ingredient_id>/updated/', views.modifierIngredient),
 ]

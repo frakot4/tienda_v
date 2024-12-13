@@ -78,3 +78,22 @@ def modifierEmpanada(request, empanada_id):
         return redirect('/empanada/%d' % empanada_id)
     else:
         return render(request, 'empanadas/formulaireNonValide.html', {'erreurs': form.errors})
+
+def supprimerIngredient(request, ingredient_id):
+	Ingr = Ingredient.objects.get(idIngredient= ingredient_id)
+	Ingr.delete()
+	return redirect('/ingredients/')
+
+
+def afficherFormulaireModificationIngredient(request, ingredient_id):
+	ing = Ingredient.objects.get(idIngredient= ingredient_id)
+	return render(request, 'empanadas/formulaireModificationIngredient.html', {'ingredient' : ing})
+
+def modifierIngredient(request, ingredient_id):
+	Ingr = Ingredient.objects.get(idIngredient=ingredient_id)
+	form = IngredientForm(request.POST, instance=Ingr)
+	if form.is_valid():
+		form.save()
+		return redirect('/ingredients/')
+	else:
+		return render(request, 'empanadas/formulaireNonValide.html', {'erreurs': form.errors})
