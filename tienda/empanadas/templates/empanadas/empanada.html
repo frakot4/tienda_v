@@ -9,6 +9,7 @@
         <tr>
             <th>Nom</th>
             <th>Quantité</th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -16,6 +17,7 @@
         <tr>
             <td>{{ ing.ingredient  }}</td>
             <td>{{ ing.quantite }}</td>
+            <td><a class="Supp" href="/empanadas/{{empanada.idEmpanada}}/deleteIngredient/{{ligne.idComposition}}">supprimer</a></td>
         </tr>
         {% endfor %}
     </tbody>

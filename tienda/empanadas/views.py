@@ -97,3 +97,9 @@ def modifierIngredient(request, ingredient_id):
 		return redirect('/ingredients/')
 	else:
 		return render(request, 'empanadas/formulaireNonValide.html', {'erreurs': form.errors})
+
+def supprimerIngredientDansEmpanada(request, empanada_id, ligne_id):
+	Comp = Composition.objects.get(idComposition=ligne_id)
+	Comp.delete()
+	Empa = Empanada.objects.get(idEmpanada=empanada_id)
+	return redirect('/empanada/%d' % empanada_id)
