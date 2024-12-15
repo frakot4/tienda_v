@@ -7,11 +7,14 @@ class Ingredient(models.Model):
 			return self.nomIngredient
 
 class Empanada(models.Model):
-        idEmpanada = models.AutoField( primary_key = True)
-        nomEmpanada = models.CharField( max_length = 50)
-        prix = models.DecimalField( max_digits = 6, decimal_places=2,)
-        def __str__(self):
-                return self.nomEmpanada+' (prix: '+str(self.prix)+'€)'
+    idEmpanada = models.AutoField(primary_key=True)
+    nomEmpanada = models.CharField(max_length=50)
+    prix = models.DecimalField(max_digits=6, decimal_places=2)
+    image = models.ImageField(default='imagesEmpanadas/Empanadas.jpg', upload_to='imagesEmpanadas/')
+
+    def __str__(self):
+        return self.nomEmpanada + ' (prix: ' + str(self.prix) + '€)'
+
 
 class Composition(models.Model):
 	class Meta:
