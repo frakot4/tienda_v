@@ -37,8 +37,9 @@ def creerEmpanada(request):
         Empa = Empanada()
         Empa.nomEmpanada = nomEmpa
         Empa.prix = prixEmpa
+        Empa.image = request.FILES['image']  
         Empa.save()
-        return render(request, 'empanadas/traitementFormulaireCreationEmpanada.html', {'nom': nomEmpa})
+        return render(request, 'empanadas/traitementFormulaireCreationEmpanada.html', {'nom': nomEmpa, 'prix' : prixEmpa},)
     else:
         return render(request, 'empanadas/formulaireNonValide.html', {'erreurs': form.errors})
 

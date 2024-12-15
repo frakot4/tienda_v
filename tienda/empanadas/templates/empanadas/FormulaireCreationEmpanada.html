@@ -2,8 +2,10 @@
 
 {% block title %}création d'une empanada{% endblock %}
 {% block main %}
+
 <h2>Création d'une empanada</h2>
-<form action="create" method="post">
+
+<form action="/empanadas/create" method="post" enctype="multipart">
     {% csrf_token %}
     <div class="m-3">
         <label for="id_nomEmpanada" class="form-label">Nom de l'empanadas</label>
@@ -24,6 +26,16 @@
             type="number"
             maxlength="5"
             required
+            class="form-control"
+        />
+    </div>
+    <div class="m-3">
+        <label for="id_image" class="form-label">Image</label>
+        <input
+            id="id_image"    
+            name="image"
+            type="file"
+            accept="image/*"
             class="form-control"
         />
     </div>

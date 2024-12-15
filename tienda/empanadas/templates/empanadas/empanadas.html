@@ -1,18 +1,32 @@
 {% extends 'empanadas/base.html' %}
 
-{% block title %}les empanadas{% endblock %}
+{% block title %}Les empanadas{% endblock %}
 
 {% block main %}
-<h2>Voici nos {{ empanadas|length }} empanadas</h2>
-<ul>
-    {% for emp in empanadas %}
-    <li>
-        <img src="{{MEDIA_URL}}{{emp.image}}"/>
-        {{ emp }}
-    | <a href="/empanada/{{emp.idEmpanada}}">détails</a>
-    | <a href="/empanada/{{emp.idEmpanada}}/update/">modifier</a>
-    | <a href="/empanada/{{emp.idEmpanada}}/delete/">supprimer</a>
-    </li>
-    {% endfor %}
-</ul>
+<div class="container my-5">
+    <h2 class="text-center">Voici nos {{ empanadas|length }} empanadas</h2>
+    <div class="row">
+        {% for emp in empanadas %}
+        <div class="empanada-align">
+            <div class="empanada-box">
+                <img src="{{ MEDIA_URL }}{{ emp.image }}" class="empanada-img" alt="{{ emp.name }}">
+                <div class="empanada-info">
+                    <h5 class="empanada-title">{{ emp }}</h5>
+                    <div class="empanada-actions">
+                        <a href="/empanada/{{ emp.idEmpanada }}">
+                            <i class="bi bi-info-circle"></i> Détails
+                        </a>
+                        <a href="/empanada/{{ emp.idEmpanada }}/update/">
+                            <i class="bi bi-pencil"></i> Modifier
+                        </a>
+                        <a href="/empanada/{{ emp.idEmpanada }}/delete/">
+                            <i class="bi bi-trash"></i> Supprimer
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
 {% endblock %}
