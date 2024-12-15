@@ -2,8 +2,8 @@
 
 {% block title %}Modification d'une empanada{% endblock %}
 {% block main %}
-<h2>Modification d'une empanada</h2>
-<form action="/empanada/{{empanada.idEmpanada}}/updated/" method="post">
+<h2 class="page-title">Modification d'une empanada</h2>
+<form action="/empanada/{{empanada.idEmpanada}}/updated/" method="post" enctype="multipart/form-data">
     {% csrf_token %}
     <div class="m-3">
         <label for="id_nomEmpanada" class="form-label">Nom de la empanada</label>
@@ -29,6 +29,20 @@
             step="0.01"
             required
             class="form-control"
+        />
+    </div>
+    <div class="m-3">
+        <figure class="w-25 text text-center m-auto">
+            <img src="{{MEDIA_URL}}{{empanada.image}}" class="img-fluid"/>
+            <figcaption>image actuelle: {{empanada.image}}</figcaption>
+        </figure>
+        <label for="id_image" class="form-label">Nouvelle Image</label>
+        <input 
+            id="id_image"
+            name="image"
+            type="file"
+            accept="image/*"
+            class="form-control" 
         />
     </div>
     <button type="submit" class="btn btn-primary">

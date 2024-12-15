@@ -1,14 +1,22 @@
+/* Global reset */
 html, body {
     margin: 0;
     padding: 0;
     height: 100%;
+    font-family: 'Arial', sans-serif;
     display: flex;
     flex-direction: column;
+    background-color: #f8f9fa; /* Light background for overall look */
 }
 
+/* Container for main content */
 .container {
     padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
+
+/* Navbar styling */
 .navbar {
     background-color: #28a745;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
@@ -17,18 +25,19 @@ html, body {
 .navbar .nav-link {
     font-size: 1.1rem;
     color: white; 
-    padding: 8px 15px;
+    padding: 10px 15px;
     text-transform: uppercase; 
     letter-spacing: 1px; 
     transition: color 0.3s ease, transform 0.3s ease; 
 }
+
 .navbar .nav-link:hover {
     color: #ffc107; 
     transform: scale(1.1); 
 }
 
 .navbar-brand {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
     font-weight: bold;
     color: white;
     letter-spacing: 2px;
@@ -39,37 +48,43 @@ html, body {
     color: #ffc107; 
 }
 
-
+/* Footer styling */
 footer {
     background-color: #222;
     color: white;
     text-align: center;
-    padding: 10px 20px;
+    padding: 15px 20px;
     font-size: 14px;
     position: relative;
     margin-top: auto;
+    border-top: 1px solid #444;
 }
 
+/* Empanada Box */
 .empanada-box {
     background-color: #fff;
     border: 1px solid #ddd;
-    border-radius: 8px;
+    border-radius: 10px;
     padding: 20px;
     text-align: center;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    flex-direction: column;
-    justify-content: space-between;
     display: inline-block;
+    width: 100%;
+    max-width: 300px;
+    margin: 20px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
+
 .empanada-align{
     display: inline-block;
 }
-
 .empanada-box:hover {
     transform: scale(1.05);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
 }
 
+/* Title inside the empanada box */
 .empanada-title {
     font-size: 1.2rem;
     font-weight: bold;
@@ -77,30 +92,45 @@ footer {
     margin-bottom: 10px;
 }
 
+/* Empanada actions (buttons) */
 .empanada-actions {
     display: flex;
     justify-content: center;
-    gap: 10px; 
+    gap: 12px;
+    
 }
 
 .btn {
-    font-size: 0.9rem;
-    padding: 6px 12px;
-    margin-top: 5px;
+    font-size: 1rem;
+    padding: 8px 16px;
+    margin-top: 10px;
+    border-radius: 5px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    transition: background-color 0.3s ease;
 }
 
+.btn:hover {
+    background-color: #218838;
+}
+
+/* Heading for the page */
 h2 {
     font-size: 2rem;
     font-weight: bold;
     color: #28a745; 
     margin-bottom: 20px;
     text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
+/* Card component */
 .card {
     border: 2px solid #f8f9fa; 
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 20px;
 }
 
 .card:hover {
@@ -109,12 +139,13 @@ h2 {
 }
 
 .card-img-top {
-    height: 150px;
+    height: 180px;
     object-fit: cover;
+    border-radius: 8px;
 }
 
 .card-title {
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     font-weight: bold;
     color: #343a40;
     margin-bottom: 10px;
@@ -123,4 +154,244 @@ h2 {
 .card-text {
     font-size: 1rem;
     color: #6c757d;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+
+    .navbar .nav-link {
+        font-size: 1rem;
+        padding: 6px 10px;
+    }
+
+    .empanada-box {
+        max-width: 100%;
+    }
+
+    .empanada-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+/* Conteneur de l'image et du tableau */
+.EmpanadasIng {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Image centrée */
+.EmpanadasIng figure {
+    margin: 0 auto;
+    text-align: center;
+    width: 100%;
+    max-width: 350px;  
+}
+
+.EmpanadasIng img {
+    width: 90%;
+    margin-right: 40px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tableIng {
+    width: 80%; 
+    margin: 20px 0;
+    border-collapse: collapse;
+    font-family: 'Arial', sans-serif;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tableIng thead {
+    background-color: #28a745;
+    color: white;
+    text-align: left;
+    font-size: 1.1rem;
+}
+
+.tableIng th {
+    padding: 12px 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tableIng tbody {
+    font-size: 1rem;
+    color: #343a40;
+}
+
+.tableIng tr {
+    border-bottom: 1px solid #ddd;
+}
+
+.tableIng td {
+    padding: 10px 15px;
+}
+
+.tableIng tr:hover {
+    background-color: #f8f9fa;
+    cursor: pointer;
+}
+
+/* Style pour les liens de suppression */
+.Supp {
+    color: #dc3545;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.Supp:hover {
+    color: #b02a2a;
+    text-decoration: underline;
+}
+
+
+h1{
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #28a745; 
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+
+}
+/* Style global du formulaire */
+form {
+    max-width: 600px; /* Limite la largeur du formulaire */
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Label du formulaire */
+.form-label {
+    font-size: 1.1rem;
+    color: #343a40;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.form-select, .form-control {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 30px;
+    margin-bottom: 15px;
+    background-color: #f8f9fa;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.form-select:focus, .form-control:focus {
+    border-color: #28a745; 
+    background-color: #fff;
+    outline: none;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1rem;
+    color: white;
+    background-color: #28a745;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 15px;
+}
+
+button[type="submit"]:hover {
+    background-color: #218838;
+}
+    .ingredient-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0 auto; 
+    max-width: 500px; 
+}
+.page-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #28a745; 
+    margin: 30px 0;
+    text-align: center;
+}
+/* Éléments de la liste */
+.ingredient-item {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 12px;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    color: #343a40;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: box-shadow 0.3s ease;
+}
+
+/* Effet au survol des éléments de la liste */
+.ingredient-item:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Nom de l'ingrédient */
+.ingredient-name {
+    font-weight: bold;
+}
+
+/* Conteneur des actions */
+.ingredient-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Liens modifier et supprimer */
+.ingredient-link {
+    color: #007bff; /* Bleu pour les actions */
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+/* Effet au survol des liens */
+.ingredient-link:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Liens Modifier et Supprimer avec des couleurs spécifiques */
+.modify-link {
+    color: #28a745; /* Vert pour l'action "modifier" */
+}
+
+.modify-link:hover {
+    color: #218838;
+}
+
+.delete-link {
+    color: #dc3545; /* Rouge pour l'action "supprimer" */
+}
+
+.delete-link:hover {
+    color: #c82333;
 }

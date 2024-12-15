@@ -1,14 +1,17 @@
 {% extends 'empanadas/base.html' %}
 
-{% block title %}les ingredients{% endblock %}
+{% block title %}Les ingrédients{% endblock %}
 
 {% block main %}
-<h2>Voici nos {{ ingredients|length }} ingredients</h2>
-<ul>
+<h2 class="page-title">Voici nos {{ ingredients|length }} ingrédients</h2>
+<ul class="ingredient-list">
     {% for ing in ingredients %}
-    <li>{{ ing }}
-    <a href="/ingredient/{{ing.idIngredient}}/update/">modifier</a>
-    <a href="/ingredient/{{ing.idIngredient}}/delete/">supprimer</a>
+    <li class="ingredient-item">
+        <span class="ingredient-name">{{ ing }}</span>
+        <div class="ingredient-actions">
+            <a href="/ingredient/{{ ing.idIngredient }}/update/" class="ingredient-link modify-link">Modifier</a>
+            <a href="/ingredient/{{ ing.idIngredient }}/delete/" class="ingredient-link delete-link">Supprimer</a>
+        </div>
     </li>
     {% endfor %}
 </ul>

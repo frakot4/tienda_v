@@ -3,10 +3,10 @@
 {% block title %}création d'un ingredient{% endblock %}
 {% block main %}
 <h2>Création d'un ingredient</h2>
-<form action="ingredients/create" method="post">
+<form action="create" method="post">
     {% csrf_token %}
     <div class="m-3">
-        <label for="id_nomIngredient" class="form-label"></label>
+        <label for="id_nomIngredient" class="form-label">Nom de l'ingredient</label>
         <input
             id="id_nomingredient"    
             name="nomIngredient"

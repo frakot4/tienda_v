@@ -3,25 +3,30 @@
 {% block title %} détail d'une empanada{% endblock %}
 
 {% block main%}
-<h2>{{empanada}}</h2>
-<table class="tableIng">
-    <thead>
-        <tr>
-            <th>Nom</th>
-            <th>Quantité</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for ing in compoInHtml %}
-        <tr>
-            <td>{{ ing.ingredient  }}</td>
-            <td>{{ ing.quantite }}</td>
-            <td><a class="Supp" href="/empanadas/{{empanada.idEmpanada}}/deleteIngredient/{{ ing.idComposition }}">supprimer</a></td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+<h1>{{empanada}}</h1>
+<div class="EmpanadasIng">
+    <div class="m-3">
+        <figure class="w-25 text text-center m-auto">
+            <img src="{{MEDIA_URL}}{{empanada.image}}" class="img-fluid"/>
+    <table class="tableIng">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Quantité</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ing in compoInHtml %}
+            <tr>
+                <td>{{ ing.ingredient  }}</td>
+                <td>{{ ing.quantite }}</td>
+                <td><a class="Supp" href="/empanadas/{{empanada.idEmpanada}}/deleteIngredient/{{ ing.idComposition }}">supprimer</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
 <h2>Ajouter un ingrédient à la recette</h2>
 <form
     action="/empanada/{{empanada.idEmpanada}}/addIngredient"

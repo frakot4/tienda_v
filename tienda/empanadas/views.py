@@ -25,8 +25,6 @@ def creerIngredient(request):
 		return render(request, 'empanadas/traitementFormulaireCreationIngredient.html', {'nom' : nomIngr},)
 	else:
 		return render(request, 'empanadas/formulaireNonValide.html',{'erreurs' : form.errors},)
-
-
 def FormulaireCreationEmpanada(request):
 	return render (request, 'empanadas/FormulaireCreationEmpanada.html')
 def creerEmpanada(request):
@@ -42,7 +40,6 @@ def creerEmpanada(request):
         return render(request, 'empanadas/traitementFormulaireCreationEmpanada.html', {'nom': nomEmpa, 'prix' : prixEmpa},)
     else:
         return render(request, 'empanadas/formulaireNonValide.html', {'erreurs': form.errors})
-
 def ajouterIngredientDsEmpanada(request, empanada_id):
 	form = CompositionForm(request.POST)
 	if form.is_valid():
@@ -61,20 +58,20 @@ def ajouterIngredientDsEmpanada(request, empanada_id):
 		return redirect('/empanada/%d' % empanada_id)
 	else:
 		return render(request, 'empanadas/formulaireNonValide.html', {'erreurs' : form.errors},)
-
 def supprimerEmpanada(request, empanada_id):
 	laEmpanada = Empanada.objects.get(idEmpanada=empanada_id)
 	laEmpanada.delete()
 	return redirect('/empanadas/')
-
 def afficherFormulaireModificationEmpanada(request, empanada_id):
 	emp = Empanada.objects.get(idEmpanada= empanada_id)
 	return render(request, 'empanadas/formulaireModificationEmpanada.html', {'empanada' : emp})
-
 def modifierEmpanada(request, empanada_id):
     emp = Empanada.objects.get(idEmpanada=empanada_id)
-    form = EmpanadaForm(request.POST, instance=emp)
+    form = EmpanadaForm(request.POST, request.FILES, instance=emp)
+    
     if form.is_valid():
+        if 'image' in request.FILES:
+            emp.image = request.FILES['image']
         form.save()
         return redirect('/empanada/%d' % empanada_id)
     else:
@@ -84,12 +81,9 @@ def supprimerIngredient(request, ingredient_id):
 	Ingr = Ingredient.objects.get(idIngredient= ingredient_id)
 	Ingr.delete()
 	return redirect('/ingredients/')
-
-
 def afficherFormulaireModificationIngredient(request, ingredient_id):
 	ing = Ingredient.objects.get(idIngredient= ingredient_id)
 	return render(request, 'empanadas/formulaireModificationIngredient.html', {'ingredient' : ing})
-
 def modifierIngredient(request, ingredient_id):
 	Ingr = Ingredient.objects.get(idIngredient=ingredient_id)
 	form = IngredientForm(request.POST, instance=Ingr)
@@ -98,7 +92,6 @@ def modifierIngredient(request, ingredient_id):
 		return redirect('/ingredients/')
 	else:
 		return render(request, 'empanadas/formulaireNonValide.html', {'erreurs': form.errors})
-
 def supprimerIngredientDansEmpanada(request, empanada_id, ligne_id):
     Comp = Composition.objects.get(idComposition=ligne_id)
     Empa = Empanada.objects.get(idEmpanada=empanada_id)
