@@ -125,4 +125,4 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 MEDIA_URL='images/'
-MEDIA_ROOT= BASE_DIR / 'images'
+MEDIA_ROOT= BASE_DIR / 'images/'
