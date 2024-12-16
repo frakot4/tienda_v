@@ -16,4 +16,4 @@ def connexion(request):
 
 def deconnexion(request):
     logout(request)
-    return render(request, 'compte/logout.html')
+    return render(request, 'comptes/logout.html')

@@ -4,6 +4,6 @@ from comptes import views
 
 urlpatterns= [
     path('login/', auth_views.LoginView.as_view(template_name='comptes/login.html'), name='login'),
-    path('logout', views.deconnexion, name='logout'),
+    path('logout/', views.deconnexion, name='logout'),
     path('connexion' , views.connexion),
 ]
