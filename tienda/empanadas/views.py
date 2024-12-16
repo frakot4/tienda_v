@@ -1,13 +1,21 @@
 from django.shortcuts import render, redirect
 from empanadas.models import *
 from empanadas.forms import *
+from django.contrib.auth.models import User
 
 def empanadas(request):
 	lesEmpanadas = Empanada.objects.all()
 	return render ( request, 'empanadas/empanadas.html',{'empanadas' : lesEmpanadas})
 def ingredients(request):
-	lesIngredient = Ingredient.objects.all()
-	return render ( request, 'empanadas/ingredients.html',{'ingredients' : lesIngredient })
+	user=None
+	if request.user.is_staff:
+		lesIngredient = Ingredient.objects.all()
+		user = User.objects.get(id=request.user.id)
+		return render(request, 'empanadas.ingredient.html', {'ingredient' : lesIngredient, 'user' : user})
+	elif request.user.is_authenticated:
+		return redirect('/empanadas')
+	else:
+		return redirect('/login')
 def empanada(request, empanada_id):
 	laEmpanada = Empanada.objects.get( idEmpanada = empanada_id)
 	compo = Composition.objects.filter(empanada = empanada_id)
@@ -76,7 +84,6 @@ def modifierEmpanada(request, empanada_id):
         return redirect('/empanada/%d' % empanada_id)
     else:
         return render(request, 'empanadas/formulaireNonValide.html', {'erreurs': form.errors})
-
 def supprimerIngredient(request, ingredient_id):
 	Ingr = Ingredient.objects.get(idIngredient= ingredient_id)
 	Ingr.delete()
